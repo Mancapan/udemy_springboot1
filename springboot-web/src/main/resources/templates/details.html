@@ -13,5 +13,14 @@
         <li th:if="${user.email}" th:text="${user.email}"></li>
         <li th:if="${user.email == null}" th:text="${'El usuario no tiene email'}"></li>
     </ul>   
+
+ <a th:href="@{/list}">ver listado</a><br>
+  <a th:href="@{'/api/params/foo?message=' +${tittle} }">ver mensaje</a><br>
+    <a th:href="@{/api/var/baz/hola a todos desde thymelef}">ver pathVariableController</a><br>
+    
+    <button type="button" th:onclick="|window.location.href='@{/list}'|">
+    Ir a otra página
+</button>
+ 
 </body>
 </html>
