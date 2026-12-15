@@ -8,15 +8,16 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.maab.springboot.di.app.springboot_di.models.Product;
-import com.maab.springboot.di.app.springboot_di.services.ProductServiceImpl;
+import com.maab.springboot.di.app.springboot_di.services.IProductService;
 
 
 @RestController 
 @RequestMapping("/api")
 public class SomeController {
 
-@Autowired    
-private ProductServiceImpl service;
+
+@Autowired
+private IProductService service;
 
 
 @GetMapping 

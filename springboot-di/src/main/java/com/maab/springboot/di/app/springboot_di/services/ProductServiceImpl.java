@@ -3,21 +3,30 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import com.maab.springboot.di.app.springboot_di.models.Product;
-import com.maab.springboot.di.app.springboot_di.repositories.ProductRepositoryImpl;
+import com.maab.springboot.di.app.springboot_di.repositories.IProductRepository;
 
-@Component 
+@Service 
 public class ProductServiceImpl implements IProductService{
 
-@Autowired
-private ProductRepositoryImpl repository;
+        
+@Autowired //inyeccion automatica de dependencia
+private IProductRepository repository;
+
+/*
+Tambien se puede efectuar inyeccción de dependencias con un constructor sin @Autowired
+public ProductServiceImpl(ProductRepositoryImpl repository){
+this.repository = repository;
+}
+*/
+
+
 
    /**
      * Devuelve todos los productos aplicando un 25% de aumento al precio,
      * respetando el principio de inmutabilidad.
-     *
      * ¿Qué es la inmutabilidad aquí?
      * Significa que NO modificamos los objetos originales que vienen del repositorio.
      * En su lugar, creamos objetos nuevos con los cambios aplicados.
@@ -38,6 +47,7 @@ return repository.findAll().stream().map(p ->{
 public Product findById(Long id){
 return repository.findById(id);
 }
+
 
 
 }
