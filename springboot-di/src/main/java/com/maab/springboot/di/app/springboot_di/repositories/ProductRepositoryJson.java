@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 
+import org.springframework.context.annotation.Primary;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Repository;
@@ -13,6 +14,7 @@ import com.maab.springboot.di.app.springboot_di.models.Product;
 import tools.jackson.databind.ObjectMapper;
 
 // @Repository indica a Spring que esta clase maneja el acceso a datos (opcional si la registras con @Bean)
+@Primary
 @Repository("productRepositoryJson")
 public class ProductRepositoryJson implements IProductRepository {
 
