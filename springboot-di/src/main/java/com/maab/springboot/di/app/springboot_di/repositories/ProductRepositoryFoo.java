@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 import com.maab.springboot.di.app.springboot_di.models.Product;
 
 
+//repositorio secundario
 @Repository
 public class ProductRepositoryFoo implements IProductRepository {
 
