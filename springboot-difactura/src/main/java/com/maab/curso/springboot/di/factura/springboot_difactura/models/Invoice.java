@@ -11,12 +11,11 @@ public class Invoice {
 @Autowired   
 private Client client;
 
-@Value("$invoice.description")
+@Value("${invoice.description}")
 private String description;
 
+@Autowired
 private List<Item>items;
-
-
 
 public Client getClient() {
     return client;
@@ -37,10 +36,11 @@ public void setItems(List<Item> items) {
     this.items = items;
 } 
 
-
-
-
-
+public int getTotal(){
+return items.stream()
+        .mapToInt(i -> i.getImporte())
+        .sum();
+}
 
 
 }

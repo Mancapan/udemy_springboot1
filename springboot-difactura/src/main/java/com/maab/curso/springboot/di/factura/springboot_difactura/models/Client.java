@@ -5,14 +5,14 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class Client {
-    
+
 //valores importados desde data.properties
 @Value("${client.name}")
 private String name;
 @Value("${client.lastname}")
 private String lastname;
 
-
+ 
 public String getName() {
     return name;
 }
