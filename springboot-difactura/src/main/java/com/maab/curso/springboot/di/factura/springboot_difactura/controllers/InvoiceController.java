@@ -5,7 +5,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.maab.curso.springboot.di.factura.springboot_difactura.models.Client;
 import com.maab.curso.springboot.di.factura.springboot_difactura.models.Invoice;
+
 
 @RestController
 @RequestMapping("/invoices")
@@ -19,7 +21,18 @@ public Invoice show(){
     return invoice;
 }
 
+@GetMapping("/show2")
+public Invoice show2(){
+Invoice i = new  Invoice();
+Client c = new Client();
 
+c.setLastname(invoice.getClient().getLastname());
+c.setName(invoice.getClient().getName());
+i.setClient(c);
+i.setDescription(invoice.getDescription());
+i.setItems(invoice.getItems());
+ return i;
+}
 
 
 
